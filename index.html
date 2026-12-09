@@ -21,8 +21,6 @@ body {
     background-size: 35px 35px;
     color: #355c3a;
 }
-
-/* COMBINED HEADER & NAVIGATION BAR */
 header {
     background-color: #f3a3c5;
     padding: 15px 30px;
@@ -31,18 +29,22 @@ header {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    position: sticky;
+
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
     box-shadow: 0 4px 8px #73976c;
+
+    transition: transform 0.4s ease-in-out;
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+/* Hide header when scrolling up */
+header.hide-header {
+    transform: translateY(-100%);
 }
-
 .brand img {
     width: 45px;
     height: 45px;
