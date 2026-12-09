@@ -22,17 +22,24 @@ body {
     color: #355c3a;
 }
 
+/* FIXED WRAPPER FOR BOTH NAV AND HEADER */
+.top-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    transition: transform 0.35s ease;
+}
+
 /* NAVIGATION BAR */
 nav {
     background-color: #f3a3c5;
-    padding: 20px;
+    padding: 18px 20px;
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
     gap: 35px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
     box-shadow: 0 4px 8px #73976c;
 }
 
@@ -49,62 +56,45 @@ nav a:hover {
     transform: scale(1.1);
 }
 
-/* HOME SECTION (NORMAL IN-FLOW HEADER) */
+/* HEADER FIXED WITH NAVIGATION */
 header {
     text-align: center;
-    padding: 35px 15px;
-    background: rgba(255,255,255,0.85);
-    margin: 25px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.92);
+    margin: 12px 25px 0 25px;
     border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(115, 151, 108, 0.4);
+    transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+/* Hides the header smoothly when scrolling up */
+header.hide-header {
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
 }
 
 header img {
-    width: 250px;
-    height: 180px;
+    width: 140px;
+    height: 100px;
     object-fit: contain;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 header h1 {
     color: #e77ba9;
-    font-size: 40px;
-    margin-bottom: 10px;
+    font-size: 34px;
+    margin-bottom: 5px;
 }
 
 header p {
-    font-size: 17px;
+    font-size: 15px;
     color: #47754a;
 }
 
-/* COMPACT FIXED HEADER BAR (APPEARS ON SCROLL DOWN, HIDES ON SCROLL UP) */
-.sticky-banner {
-    position: fixed;
-    top: 60px; /* sits right below nav */
-    left: 0;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.95);
-    border-bottom: 3px solid #f3a3c5;
-    padding: 10px 20px;
-    text-align: center;
-    z-index: 999;
-    box-shadow: 0 4px 10px rgba(115, 151, 108, 0.4);
-    transform: translateY(-150%);
-    opacity: 0;
-    transition: transform 0.35s ease, opacity 0.35s ease;
-    pointer-events: none;
-}
-
-.sticky-banner.visible {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.sticky-banner h2 {
-    font-family: 'Allura', cursive;
-    color: #e77ba9;
-    font-size: 28px;
-    margin: 0;
+/* MAIN CONTENT OFFSET SO IT IS NOT COVERED BY FIXED TOP */
+main {
+    padding-top: 290px; /* Automatically adjusted by JS on load/resize */
 }
 
 /* GENERAL SECTIONS */
@@ -114,7 +104,7 @@ section {
     background: rgba(255,255,255,0.85);
     border-radius: 20px;
     text-align: center;
-    scroll-margin-top: 120px; /* prevents nav/banner from covering section titles */
+    scroll-margin-top: 290px;
 }
 
 h2 {
@@ -248,7 +238,7 @@ footer {
 @media(max-width:600px) {
     nav {
         gap: 15px;
-        padding: 15px;
+        padding: 14px;
     }
 
     nav a {
@@ -256,7 +246,12 @@ footer {
     }
 
     header h1 {
-        font-size: 30px;
+        font-size: 26px;
+    }
+
+    header img {
+        width: 100px;
+        height: 75px;
     }
 }
 </style>
@@ -264,133 +259,131 @@ footer {
 
 <body>
 
-<!-- NAVIGATION -->
-<nav id="navbar">
-    <a href="#home">HOME</a>
-    <a href="#examples">EXAMPLES OF STUDY HABITS</a>
-    <a href="#activities">UNIQUE STUDY HABIT ACTIVITIES</a>
-</nav>
+<!-- FIXED NAVIGATION + HEADER WRAPPER -->
+<div class="top-wrapper" id="topWrapper">
+    <nav id="navbar">
+        <a href="#examples">HOME</a>
+        <a href="#examples">EXAMPLES OF STUDY HABITS</a>
+        <a href="#activities">UNIQUE STUDY HABIT ACTIVITIES</a>
+    </nav>
 
-<!-- COMPACT STICKY HEADER (SHOWS ON SCROLL DOWN, HIDES ON SCROLL UP) -->
-<div class="sticky-banner" id="stickyBanner">
-    <h2>🎀 U N I Q U E &nbsp; S T U D Y &nbsp; H A B I T S 🎀</h2>
+    <header id="home">
+        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="Books">
+        <h1 style="font-family:'Allura', cursive;">🎀  U N I Q U E S T U D Y H A B I T S 🎀 </h1>
+        <p>
+        Welcome study habit finder! Discover good study habits,
+        learn new techniques, and explore fun activities that
+        can help you become a better student.
+        </p>
+    </header>
 </div>
 
-<!-- HOME -->
-<header id="home">
-    <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500" alt="Books">
-    <h1 style="font-family:'Allura', cursive;">🎀  U N I Q U E S T U D Y H A B I T S 🎀 </h1>
-    <p>
-    Welcome study habit finder! Discover good study habits,
-    learn new techniques, and explore fun activities that
-    can help you become a better student.
-    </p>
-</header>
+<main id="mainContent">
+    <!-- EXAMPLES -->
+    <section id="examples">
+        <h2>📚 Examples of Study Habits</h2>
+        <p class="intro">
+        Good study habits help us become more organized,
+        productive, and successful in our studies.
+        Hover over the pictures to discover each study habit!
+        </p>
 
-<!-- EXAMPLES -->
-<section id="examples">
-    <h2>📚 Examples of Study Habits</h2>
-    <p class="intro">
-    Good study habits help us become more organized,
-    productive, and successful in our studies.
-    Hover over the pictures to discover each study habit!
-    </p>
-
-    <div class="card-container">
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="flip-front">
-                    <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500" alt="Writing notes">
-                    <h3>Taking Notes</h3>
+        <div class="card-container">
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500" alt="Writing notes">
+                        <h3>Taking Notes</h3>
+                    </div>
+                    <div class="flip-back">
+                        <h3>✏️ Taking Notes</h3>
+                        <p>Write down important information during discussions to remember lessons more easily.</p>
+                    </div>
                 </div>
-                <div class="flip-back">
-                    <h3>✏️ Taking Notes</h3>
-                    <p>Write down important information during discussions to remember lessons more easily.</p>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500" alt="Study schedule">
+                        <h3>Time Management</h3>
+                    </div>
+                    <div class="flip-back">
+                        <h3>⏰ Time Management</h3>
+                        <p>Create a daily study schedule and manage your time wisely to finish tasks on time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500" alt="Reading books">
+                        <h3>Reading in Advance</h3>
+                    </div>
+                    <div class="flip-back">
+                        <h3>📖 Reading in Advance</h3>
+                        <p>Read your lessons before class so you can understand the topic better during discussions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flip-card">
+                <div class="flip-inner">
+                    <div class="flip-front">
+                        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500" alt="Studying">
+                        <h3>Reviewing Lessons</h3>
+                    </div>
+                    <div class="flip-back">
+                        <h3>📝 Reviewing Lessons</h3>
+                        <p>Review your notes regularly to strengthen your memory and prepare for examinations.</p>
+                    </div>
                 </div>
             </div>
         </div>
+    </section>
 
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="flip-front">
-                    <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=500" alt="Study schedule">
-                    <h3>Time Management</h3>
-                </div>
-                <div class="flip-back">
-                    <h3>⏰ Time Management</h3>
-                    <p>Create a daily study schedule and manage your time wisely to finish tasks on time.</p>
-                </div>
+    <!-- UNIQUE ACTIVITIES -->
+    <section id="activities">
+        <h2>🎀 Unique Study Habit Activities</h2>
+        <p class="intro">
+        Make studying more exciting! Try these creative
+        activities to improve your learning experience.
+        </p>
+
+        <div class="activity-container">
+            <div class="activity">
+                <h3>🌈 Color Coding</h3>
+                <p>Use different colored highlighters to organize important information, definitions, and key ideas.</p>
+            </div>
+
+            <div class="activity">
+                <h3>🎯 Study Challenge</h3>
+                <p>Challenge yourself to study for 30 minutes without distractions. Reward yourself after completing it!</p>
+            </div>
+
+            <div class="activity">
+                <h3>🧠 Flashcard Game</h3>
+                <p>Create question-and-answer cards and test yourself to remember important concepts.</p>
+            </div>
+
+            <div class="activity">
+                <h3>🌷 Study Journal</h3>
+                <p>Write down what you learned, your daily goals, and the things you want to improve.</p>
+            </div>
+
+            <div class="activity">
+                <h3>⏳ Pomodoro Technique</h3>
+                <p>Study for 25 minutes and take a 5-minute break. Repeat the process to stay productive.</p>
+            </div>
+
+            <div class="activity">
+                <h3>🎨 Mind Mapping</h3>
+                <p>Turn your lessons into colorful diagrams that connect ideas and make learning easier.</p>
             </div>
         </div>
-
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="flip-front">
-                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=500" alt="Reading books">
-                    <h3>Reading in Advance</h3>
-                </div>
-                <div class="flip-back">
-                    <h3>📖 Reading in Advance</h3>
-                    <p>Read your lessons before class so you can understand the topic better during discussions.</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="flip-card">
-            <div class="flip-inner">
-                <div class="flip-front">
-                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=500" alt="Studying">
-                    <h3>Reviewing Lessons</h3>
-                </div>
-                <div class="flip-back">
-                    <h3>📝 Reviewing Lessons</h3>
-                    <p>Review your notes regularly to strengthen your memory and prepare for examinations.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- UNIQUE ACTIVITIES -->
-<section id="activities">
-    <h2>🎀 Unique Study Habit Activities</h2>
-    <p class="intro">
-    Make studying more exciting! Try these creative
-    activities to improve your learning experience.
-    </p>
-
-    <div class="activity-container">
-        <div class="activity">
-            <h3>🌈 Color Coding</h3>
-            <p>Use different colored highlighters to organize important information, definitions, and key ideas.</p>
-        </div>
-
-        <div class="activity">
-            <h3>🎯 Study Challenge</h3>
-            <p>Challenge yourself to study for 30 minutes without distractions. Reward yourself after completing it!</p>
-        </div>
-
-        <div class="activity">
-            <h3>🧠 Flashcard Game</h3>
-            <p>Create question-and-answer cards and test yourself to remember important concepts.</p>
-        </div>
-
-        <div class="activity">
-            <h3>🌷 Study Journal</h3>
-            <p>Write down what you learned, your daily goals, and the things you want to improve.</p>
-        </div>
-
-        <div class="activity">
-            <h3>⏳ Pomodoro Technique</h3>
-            <p>Study for 25 minutes and take a 5-minute break. Repeat the process to stay productive.</p>
-        </div>
-
-        <div class="activity">
-            <h3>🎨 Mind Mapping</h3>
-            <p>Turn your lessons into colorful diagrams that connect ideas and make learning easier.</p>
-        </div>
-    </div>
-</section>
+    </section>
+</main>
  
 <!-- FOOTER -->
 <footer>
@@ -400,34 +393,38 @@ footer {
 </footer>
 
 <script>
-    const navbar = document.getElementById('navbar');
-    const stickyBanner = document.getElementById('stickyBanner');
-    const mainHeader = document.getElementById('home');
+    const topWrapper = document.getElementById('topWrapper');
+    const mainContent = document.getElementById('mainContent');
+    const header = document.getElementById('home');
+    const sections = document.querySelectorAll('section');
     let lastScrollY = window.scrollY;
 
-    function updateBannerPosition() {
-        stickyBanner.style.top = navbar.offsetHeight + 'px';
+    // Automatically adjust top padding of page content to match fixed nav + header height
+    function adjustContentOffset() {
+        const totalHeight = topWrapper.offsetHeight;
+        mainContent.style.paddingTop = (totalHeight + 10) + 'px';
+        sections.forEach(sec => {
+            sec.style.scrollMarginTop = (totalHeight + 20) + 'px';
+        });
     }
 
-    window.addEventListener('resize', updateBannerPosition);
-    updateBannerPosition();
+    window.addEventListener('load', adjustContentOffset);
+    window.addEventListener('resize', adjustContentOffset);
+    adjustContentOffset();
 
+    // Keep header fixed with nav on scroll down, hide header on scroll up (unless at top)
     window.addEventListener('scroll', () => {
         const currentScrollY = window.scrollY;
-        const headerBottom = mainHeader.offsetTop + mainHeader.offsetHeight;
 
-        // Only trigger after scrolling past the main header
-        if (currentScrollY > headerBottom) {
-            if (currentScrollY > lastScrollY) {
-                // Scrolling down -> show fixed header under nav
-                stickyBanner.classList.add('visible');
-            } else {
-                // Scrolling up -> hide fixed header
-                stickyBanner.classList.remove('visible');
-            }
+        if (currentScrollY <= 10) {
+            // Always show at the very top
+            header.classList.remove('hide-header');
+        } else if (currentScrollY > lastScrollY) {
+            // Scrolling down -> show header fixed with nav
+            header.classList.remove('hide-header');
         } else {
-            // Near the top of the page -> keep hidden so it doesn't duplicate the main header
-            stickyBanner.classList.remove('visible');
+            // Scrolling up -> hide header while keeping nav visible
+            header.classList.add('hide-header');
         }
 
         lastScrollY = currentScrollY;
